@@ -6,7 +6,7 @@ LM Studio의 로컬 모델을 LangChain/LangGraph에 연결한 Discord 봇입니
 
 - Python 3.12 이상
 - LM Studio의 OpenAI 호환 서버: `http://localhost:1234/v1`
-- 모델: `qwen/qwen3.5-9b` (`ai_agent/build_ai.py`에서 변경)
+- 서버·모델: 프로젝트 최상위 `.env`의 `AI_PROVIDER`, `AI_MODEL`에서 변경
 - Discord 봇 토큰 및 서버 초대
 - 음성 기능용 FFmpeg: PATH에 등록
 - Edge TTS 이용을 위한 인터넷 연결
@@ -22,6 +22,15 @@ Copy-Item .env.example .env
 ```
 
 `.env`의 `DISCORD_BOT_TOKEN`에 본인 봇 토큰을 입력합니다. LM Studio에서 모델과 API 서버를 준비한 뒤 실행합니다.
+
+AI 설정도 같은 `.env`에 작성합니다. `AI_PROVIDER`는 `lm_studio` 또는 `ollama`를 지원하고, `AI_MODEL`에는 해당 서버에 설치한 모델 이름을 입력합니다.
+
+```dotenv
+AI_PROVIDER=lm_studio
+AI_MODEL=qwen/qwen3.5-9b
+```
+
+Ollama를 사용하려면 `AI_PROVIDER=ollama`로 바꾸고 모델 이름을 지정하세요(예: `AI_MODEL=qwen3:14b`). 설정을 바꾼 뒤에는 실행 중인 봇을 재시작합니다. 이미 실행 환경에 지정된 환경변수가 있으면 `.env`보다 우선합니다.
 
 ```powershell
 .\.venv\Scripts\python.exe main.py

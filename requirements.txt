@@ -3,6 +3,7 @@ python-dotenv
 langchain
 langchain-core
 langchain-openai
+langchain-ollama
 langgraph
 langgraph-checkpoint-sqlite
 edge-tts
