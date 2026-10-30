@@ -1,6 +1,7 @@
 discord.py[voice]
 python-dotenv
-langchain
+langchain[mcp]>=1.4.0,<2
+mcp>=2,<3
 langchain-core
 langchain-openai
 langchain-ollama
